@@ -406,7 +406,7 @@ function HomePage() {
           </p>
           <div className="hero-actions">
             <Button asChild variant="secondary" size="lg" className="hero-primary-action">
-              <a href="https://github.com/WindSecurity/roe">
+              <a href="https://chromewebstore.google.com/detail/roe-secure-what-your-agen/pfnpnlahhccllbipklkbljokfdfchcdp">
                 Download the extension <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>

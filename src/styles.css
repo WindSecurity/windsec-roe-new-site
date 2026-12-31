@@ -2121,6 +2121,13 @@ html.motion-ready [data-motion="enter"].is-in-view {
   color: var(--primary-foreground);
 }
 
+/* The default hover colour matches the blue hero, which hid the text. */
+.hero-secondary-action:hover {
+  color: var(--primary-foreground);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 .hero .hero-primary-action {
   border-color: var(--primary-foreground);
   background: var(--primary-foreground);
