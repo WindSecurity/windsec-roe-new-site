@@ -295,6 +295,9 @@ export function Tunnel() {
   );
 }
 
+/** Radians per second: one full turn of the ring takes about 80 seconds. */
+const RING_SPEED = 0.08;
+
 export function ThreatRing({
   items,
 }: {
@@ -309,7 +312,9 @@ export function ThreatRing({
     let angle = 0;
     let dragging = false;
     let lastX = 0;
-    let velocity = reduced() ? 0 : 0.0035;
+    const cruise = reduced() ? 0 : RING_SPEED;
+    let velocity = cruise;
+    let lastTime = 0;
     let frame = 0;
 
     const layout = () => {
@@ -324,8 +329,15 @@ export function ThreatRing({
       });
     };
 
-    const tick = () => {
-      if (!dragging) angle += velocity;
+    const tick = (now: number) => {
+      // Time-based, so the speed is the same on 60 Hz and 120 Hz screens.
+      const seconds = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+      lastTime = now;
+      if (!dragging) {
+        angle += velocity * seconds;
+        // Ease back to the normal speed after a drag.
+        velocity += (cruise - velocity) * Math.min(1, seconds * 1.5);
+      }
       layout();
       frame = requestAnimationFrame(tick);
     };
@@ -340,7 +352,7 @@ export function ThreatRing({
       const delta = event.clientX - lastX;
       lastX = event.clientX;
       angle += delta * 0.005;
-      velocity = delta * 0.0004;
+      velocity = delta * 0.024;
     };
     const onUp = () => {
       dragging = false;
