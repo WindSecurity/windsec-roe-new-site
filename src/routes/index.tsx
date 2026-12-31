@@ -606,7 +606,7 @@ function HomePage() {
               <li className="edition-not-included"><span aria-hidden="true">—</span>Hash-chained audit log, incident timelines, MDM policy</li>
             </ul>
             <Button asChild variant="secondary" size="lg" className="hero-primary-action">
-              <a href="https://github.com/WindSecurity/roe">Get from GitHub <ArrowUpRight aria-hidden="true" /></a>
+              <a href="https://chromewebstore.google.com/detail/roe-secure-what-your-agen/pfnpnlahhccllbipklkbljokfdfchcdp">Get from Chrome Web Store <ArrowUpRight aria-hidden="true" /></a>
             </Button>
           </article>
           <article className="edition edition-enterprise">
