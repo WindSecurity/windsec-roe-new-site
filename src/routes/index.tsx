@@ -1,5 +1,5 @@
 import { useEffect, useState, type PointerEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowRight,
@@ -185,6 +185,7 @@ const faqs = [
 const searchTargets = [
   { label: "Overview", href: "#top" },
   ...navigationItems,
+  { label: "Blogs", href: "/blogs" },
   { label: "Limitations", href: "#limits" },
 ];
 
@@ -215,6 +216,7 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   useStageEffects();
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
   const [findOpen, setFindOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [heroRevealPinned, setHeroRevealPinned] = useState(false);
@@ -309,8 +311,12 @@ function HomePage() {
   const goToFirstSearchResult = () => {
     const firstResult: SearchTarget | undefined = filteredSearchTargets[0];
     if (firstResult) {
-      window.location.hash = firstResult.href.slice(1);
       setFindOpen(false);
+      if (firstResult.href === "/blogs") {
+        void navigate({ to: "/blogs" });
+      } else {
+        window.location.hash = firstResult.href.slice(1);
+      }
     }
   };
 
@@ -362,6 +368,9 @@ function HomePage() {
           </div>
           <a className="wordmark" href="#top" aria-label="Roe home">ROE</a>
           <div className="header-actions">
+            <Link className="header-signin" to="/blogs">
+              Blogs
+            </Link>
             <a className="header-signin" href="https://github.com/WindSecurity/roe">
               GitHub <span><ArrowUpRight aria-hidden="true" /></span>
             </a>
@@ -718,6 +727,11 @@ function HomePage() {
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               ))}
+              <Link to="/blogs" onClick={() => setMenuOpen(false)}>
+                <span>0{navigationItems.length + 1}</span>
+                <span>Blogs</span>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
             </nav>
             <a className="menu-signin" href="https://github.com/WindSecurity/roe">
               View Roe on GitHub <ArrowUpRight aria-hidden="true" />
@@ -761,11 +775,17 @@ function HomePage() {
             </div>
             <div className="find-results" aria-live="polite">
               {filteredSearchTargets.length > 0 ? (
-                filteredSearchTargets.map((item) => (
-                  <a href={item.href} key={`${item.label}-${item.href}`} onClick={() => setFindOpen(false)}>
-                    <span>{item.label}</span><ArrowRight aria-hidden="true" />
-                  </a>
-                ))
+                filteredSearchTargets.map((item) =>
+                  item.href === "/blogs" ? (
+                    <Link to="/blogs" key={`${item.label}-${item.href}`} onClick={() => setFindOpen(false)}>
+                      <span>{item.label}</span><ArrowRight aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <a href={item.href} key={`${item.label}-${item.href}`} onClick={() => setFindOpen(false)}>
+                      <span>{item.label}</span><ArrowRight aria-hidden="true" />
+                    </a>
+                  ),
+                )
               ) : (
                 <p className="no-results">No matching sections.</p>
               )}
