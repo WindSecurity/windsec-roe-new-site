@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { BlogShell } from "@/components/site/blog-shell";
 
@@ -160,19 +160,12 @@ function IntroducingRoePost() {
           <p>
             Roe works on Chrome 110 and later, and on Chromium browsers such as Edge, Brave and Arc.
           </p>
-          <pre tabIndex={0}>git clone https://github.com/WindSecurity/roe.git</pre>
-          <ol>
-            <li>
-              Open <code>chrome://extensions</code> and turn on Developer mode.
-            </li>
-            <li>
-              Click <strong>Load unpacked</strong> and choose the <code>roe</code> folder.
-            </li>
-            <li>
-              To scan downloads, open Roe's Details and turn on{" "}
-              <strong>Allow access to file URLs</strong>.
-            </li>
-          </ol>
+          <a
+            className="post-button post-install"
+            href="https://chromewebstore.google.com/detail/roe-secure-what-your-agen/pfnpnlahhccllbipklkbljokfdfchcdp"
+          >
+            Add Roe to Your Browser <ArrowUpRight aria-hidden="true" />
+          </a>
 
           <section className="post-cta">
             <p className="post-kicker">Coming next</p>

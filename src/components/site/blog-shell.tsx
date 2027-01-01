@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu as MenuIcon, X } from "lucide-react";
+import { Menu as MenuIcon, X } from "lucide-react";
 
 const sectionsBefore = [
   { label: "Why Roe", hash: "why" },
@@ -71,30 +71,23 @@ export function BlogShell({ children }: { children: ReactNode }) {
       {children}
 
       <footer className="site-footer">
-        <div className="footer-banner" aria-label="Roe by Windsec, open source">
-          <a className="footer-banner-side" href="https://windsec.space">
-            WINDSEC <ArrowUpRight aria-hidden="true" />
-          </a>
-          <Link className="footer-banner-title" to="/">
-            Roe
+        <div className="footer-word-wrap">
+          <Link className="footer-word" to="/" aria-label="WindSec, home page">
+            WindSec
           </Link>
-          <a
-            className="footer-banner-side footer-banner-open-source"
-            href="https://github.com/WindSecurity/roe"
-          >
-            OPEN SOURCE <ArrowUpRight aria-hidden="true" />
-          </a>
         </div>
-        <nav className="footer-links" aria-label="Footer navigation">
-          {[...sectionsBefore, ...sectionsAfter].map((item) => (
-            <Link to="/" hash={item.hash} key={item.hash}>
-              {item.label}
-            </Link>
-          ))}
-          <Link to="/blogs">Blogs</Link>
-          <a href="https://github.com/WindSecurity/roe">GitHub</a>
-        </nav>
-        <span className="footer-copyright">ROE 0.5 · ENTERPRISE 0.5.0</span>
+        <div className="footer-row">
+          <nav className="footer-links" aria-label="Footer navigation">
+            {[...sectionsBefore, ...sectionsAfter].map((item) => (
+              <Link to="/" hash={item.hash} key={item.hash}>
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/blogs">Blogs</Link>
+            <a href="https://github.com/WindSecurity/roe">GitHub</a>
+          </nav>
+          <span className="footer-copyright">ROE 0.5 · ENTERPRISE 0.5.0 · OPEN SOURCE</span>
+        </div>
       </footer>
     </div>
   );

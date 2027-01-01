@@ -685,20 +685,17 @@ function HomePage() {
       </section>
 
       <footer className="site-footer">
-        <div className="footer-banner" aria-label="Roe by Windsec, open source">
-          <a className="footer-banner-side" href="https://windsec.space">
-            WINDSEC <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a className="footer-banner-title" href="#top">Roe</a>
-          <a className="footer-banner-side footer-banner-open-source" href="https://github.com/WindSecurity/roe">
-            OPEN SOURCE <ArrowUpRight aria-hidden="true" />
-          </a>
+        <div className="footer-word-wrap">
+          <a className="footer-word" href="#top" aria-label="WindSec, back to top">WindSec</a>
         </div>
-        <nav className="footer-links" aria-label="Footer navigation">
-          {navigationItems.slice(0, 5).map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}
-          <a href="https://github.com/WindSecurity/roe">GitHub</a>
-        </nav>
-        <span className="footer-copyright">ROE 0.5 · ENTERPRISE 0.5.0</span>
+        <div className="footer-row">
+          <nav className="footer-links" aria-label="Footer navigation">
+            {navigationItems.slice(0, 5).map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}
+            <Link to="/blogs">Blogs</Link>
+            <a href="https://github.com/WindSecurity/roe">GitHub</a>
+          </nav>
+          <span className="footer-copyright">ROE 0.5 · ENTERPRISE 0.5.0 · OPEN SOURCE</span>
+        </div>
       </footer>
 
       {menuOpen && (
