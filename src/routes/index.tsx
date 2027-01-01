@@ -15,6 +15,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { DemoFilm, GapField, ThreatRing, Tunnel, useStageEffects } from "@/components/site/effects";
+import { WindStreams } from "@/components/site/wind-streams";
 
 const navigationItems = [
   { label: "Why Roe", href: "#why" },
@@ -684,7 +685,8 @@ function HomePage() {
         <p className="download-note">For download scanning, open Roe’s Details in chrome://extensions and turn on “Allow access to file URLs”.</p>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer wind-host">
+        <WindStreams />
         <div className="footer-word-wrap">
           <a className="footer-word" href="#top" aria-label="WindSec, back to top">WindSec</a>
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu as MenuIcon, X } from "lucide-react";
+import { WindStreams } from "@/components/site/wind-streams";
 
 const sectionsBefore = [
   { label: "Why Roe", hash: "why" },
@@ -70,7 +71,8 @@ export function BlogShell({ children }: { children: ReactNode }) {
 
       {children}
 
-      <footer className="site-footer">
+      <footer className="site-footer wind-host">
+        <WindStreams />
         <div className="footer-word-wrap">
           <Link className="footer-word" to="/" aria-label="WindSec, home page">
             WindSec
